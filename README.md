@@ -14,3 +14,10 @@ This project is a **budget management application** designed to help users track
   - **Entertainment**, etc.
 - Users can **track their remaining budget** and **visualize spending trends** *(e.g., using a chart)*.
 - The app provides an **overview of spending habits** to help users make better financial decisions.    
+
+## User Stories
+- As a user, I want to be able to add an expense to my total spending and categorize it.
+- As a user, I want to be able to view a list of all my recorded expenses, including their categories and amounts.
+- As a user, I want to be able to remove an expense from my spending list.
+- As a user, I want to be able to check how much of my monthly budget remains.
+- As a user, I want to be able to view a chart that shows the proportion of my spending.
