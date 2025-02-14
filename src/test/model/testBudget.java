@@ -53,7 +53,49 @@ public class testBudget {
        assertEquals(1793.5, testBudget.getAmountRemaining());
        assertEquals(2000, testBudget.getBudgetAmount());
        
-
     }
+
+    @Test
+    void testRemoveExpenses(){
+        testBudget.addNewExpense("Jeans", 200.0, ExpenseCategory.CLOTHING);
+       testBudget.addNewExpense("Latte", 6.5, ExpenseCategory.FOOD);
+        testBudget.removeExpense(0);
+        assertEquals(1, testBudget.getExpenseList().size());
+        Expense expense2 = testBudget.getExpenseList().get(0);
+        assertEquals("Latte", expense2.getExpenseName());
+        assertEquals(6.5, testBudget.getTotalAmountSpend(),0.001);
+        assertEquals(1993.5, testBudget.getAmountRemaining(),0.001);
+        
+    }
+
+    @Test
+    void testModifyExpenseName(){
+        testBudget.addNewExpense("Jeans", 200.0, ExpenseCategory.CLOTHING);
+        testBudget.addNewExpense("Latte", 6.5, ExpenseCategory.FOOD);
+        assertEquals("Jeans", testBudget.getExpenseList().get(0).getExpenseName());
+        testBudget.modifyExpenseName(0, "Shirt");
+        assertEquals("Shirt", testBudget.getExpenseList().get(0).getExpenseName());
+    }
+
+    @Test
+    void testModifyExpenseAmount(){
+        testBudget.addNewExpense("Jeans", 200.0, ExpenseCategory.CLOTHING);
+        testBudget.addNewExpense("Latte", 6.5, ExpenseCategory.FOOD);
+        
+        assertEquals(200.0, testBudget.getExpenseList().get(0).getExpenseAmount());
+        assertEquals(6.5, testBudget.getExpenseList().get(1).getExpenseAmount());
+    
+        testBudget.modifyExpenseAmount(0, 120.0);
+        assertEquals(120.0, testBudget.getExpenseList().get(0).getExpenseAmount());
+    
+        testBudget.modifyExpenseAmount(1, 10.0);
+        assertEquals(10.0, testBudget.getExpenseList().get(1).getExpenseAmount());
+    
+        assertEquals(130.0, testBudget.getTotalAmountSpend(), 0.001); 
+        assertEquals(1870.0, testBudget.getAmountRemaining(), 0.001);
+    }
+    
+
+
 
 }
