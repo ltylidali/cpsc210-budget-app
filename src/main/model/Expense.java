@@ -1,7 +1,7 @@
 package model;
 
 public class Expense {
-    private int expenseAmount;
+    private double expenseAmount;
     private String expenseName;
     private ExpenseCategory expenseCategory;
 
@@ -10,7 +10,10 @@ public class Expense {
      * EFFECTS:  Initializes an expense with the given amount, name, and category.
      */
     public Expense(double amount, String name, ExpenseCategory category) {
-
+        this.expenseAmount = amount;
+        this.expenseName = name;
+        this.expenseCategory = category;
+        
     }
 
     /*
@@ -19,6 +22,7 @@ public class Expense {
      * EFFECTS: change the expenseAmount to the new input amount
      */
     public void setExpenseAmount(double amount) {
+        this.expenseAmount = amount;
 
     }
 
@@ -28,7 +32,7 @@ public class Expense {
      * EFFECTS: change the expenseName to the new input name
      */
     public void setExpenseName(String name) {
-
+        this.expenseName = name;
     }
 
     /*
@@ -37,19 +41,19 @@ public class Expense {
      * EFFECTS: change the category to the new input category
      */
     public void setCategory(ExpenseCategory category) {
-
+        this.expenseCategory = category;
     }
 
     public double getExpenseAmount() {
-        return 0;
+        return this.expenseAmount;
     }
 
     public String getExpenseName() {
-        return null;
+        return this.expenseName;
     }
 
     public ExpenseCategory getExpenseCategory() {
-        return null;
+        return this.expenseCategory;
     }
 
 }
