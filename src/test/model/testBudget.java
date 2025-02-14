@@ -6,7 +6,7 @@ import model.Budget;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
 public class testBudget {
@@ -34,6 +34,10 @@ public class testBudget {
        assertEquals("Jeans", expense1.getExpenseName());
        assertEquals(200.0, expense1.getExpenseAmount());
        assertEquals(ExpenseCategory.CLOTHING, expense1.getExpenseCategory());
+       assertEquals(200, testBudget.getTotalAmountSpend());
+       assertEquals(1800, testBudget.getAmountRemaining());
+       assertEquals(2000, testBudget.getBudgetAmount());
+       
     }
 
     @Test
@@ -45,6 +49,11 @@ public class testBudget {
        assertEquals("Latte", expense2.getExpenseName());
        assertEquals(6.5, expense2.getExpenseAmount());
        assertEquals(ExpenseCategory.FOOD, expense2.getExpenseCategory());
+       assertEquals(206.5, testBudget.getTotalAmountSpend());
+       assertEquals(1793.5, testBudget.getAmountRemaining());
+       assertEquals(2000, testBudget.getBudgetAmount());
+       
+
     }
 
 }
