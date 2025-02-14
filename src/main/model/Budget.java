@@ -16,6 +16,7 @@ public class Budget {
      * the amount of the budget;
      */
     public Budget(double monthlyBudget) {
+        
 
     }
 
@@ -79,6 +80,10 @@ public class Budget {
 
     public List<Expense> getExpenseList() {
         return null;
+    }
+
+    public double getAmountRemaining(){
+        return 0;
     }
 
     /*
