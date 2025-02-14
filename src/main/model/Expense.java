@@ -48,7 +48,7 @@ public class Expense {
         return null;
     }
 
-    public ExpenseCategory getExpenseCategories() {
+    public ExpenseCategory getExpenseCategory() {
         return null;
     }
 

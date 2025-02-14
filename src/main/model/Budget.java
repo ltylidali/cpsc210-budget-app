@@ -69,7 +69,7 @@ public class Budget {
     public void setBudget(double budget) {
     }
 
-    public double getBudget(){
+    public double getBudgetAmount(){
         return 0;
     }
 
