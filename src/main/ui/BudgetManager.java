@@ -2,9 +2,11 @@ package ui;
 
 import static org.junit.jupiter.api.Assumptions.abort;
 
+import java.util.List;
 import java.util.Scanner;
 
 import model.Budget;
+import model.Expense;
 import model.ExpenseCategory;
 
 public class BudgetManager {
@@ -47,7 +49,7 @@ public class BudgetManager {
         } else if (command.equals("c")) {
             changeBudget();
         } else if (command.equals("d")) {
-            //stub
+            displayExpenseRecord();
         }
     }
 
@@ -143,11 +145,12 @@ public class BudgetManager {
 
     }
 
-    //EFFECTS: display expense record
-    public void displayExpenseRecord(){
-        System.out.println("\n a - Dsiplay all expense history");
-        System.out.println("c - Dsiplay the record by the category");
-        System.out.println("q - return to the menu");
+    // EFFECTS: Displays expense record menu and handles user input
+    public void displayExpenseRecord() {
+        System.out.println("\nSelect an option:");
+        System.out.println("a - Display all expense history");
+        System.out.println("c - Display expenses by category");
+        System.out.println("q - Return to the main menu");
 
         String choice = input.next();
         if (choice.equals("a")) {
@@ -160,11 +163,50 @@ public class BudgetManager {
         }
     }
 
-    public void displayAllRecord(){
-        displayByCategory();
+    // EFFECTS: Displays all recorded expenses
+    public void displayAllRecord() {
+        if (budget.getExpenseList().size() == 0) {
+            System.out.println("\nNo expenses recorded yet.");
+        } else {
+            System.out.println("\nExpense History:");
+            for (Expense expense : budget.getExpenseList()) {
+                System.out.println("- " + expense.getExpenseName() +
+                        ", $" + expense.getExpenseAmount() +
+                        ", Category: " + expense.getExpenseCategory());
+            }
+
+            // Goes back to the expense record menu
+            System.out.println("\nPress 'q' to return to the menu.");
+            String choice = input.next();
+            if (choice.equalsIgnoreCase("q")) {
+                displayExpenseRecord();
+            }
+
+        }
+
     }
 
-    public void displayByCategory(){
+    public void displayByCategory() {
 
+        ExpenseCategory category = selectCategory();
+
+        List<Expense> categoryExpenses = budget.getListWithCategory(category);
+
+        System.out.println("\nExpenses in category: " + category);
+        if (categoryExpenses.isEmpty()) {
+            System.out.println("No expenses recorded in this category.");
+        } else {
+            for (Expense expense : categoryExpenses) {
+                System.out.println("- " + expense.getExpenseName() +
+                        ", $" + expense.getExpenseAmount());
+            }
+        }
+
+        // Goes back to the expense record menu
+        System.out.println("\nPress 'q' to return to the menu.");
+        String choice = input.next();
+        if (choice.equalsIgnoreCase("q")) {
+            displayExpenseRecord();
+        }
     }
 }
