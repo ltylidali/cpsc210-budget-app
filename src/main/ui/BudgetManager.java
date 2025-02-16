@@ -44,11 +44,16 @@ public class BudgetManager {
         String command = input.next();
         if (command.equals("a")) {
             addNewExpense();
-        } else if (command.equals("c")){
+        } else if (command.equals("c")) {
             changeBudget();
+        } else if (command.equals("d")) {
+            //stub
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: prompts user to enter a new expense and returns to the menu after
+    // adding
     public void addNewExpense() {
         input.nextLine();
         // name
@@ -111,20 +116,23 @@ public class BudgetManager {
                 return ExpenseCategory.OTHER;
         }
     }
-    
-    //EFFECTS: change budget
-    public void changeBudget(){
+
+    // MODIFIES: this
+    // EFFECTS: prompts user to set a new budget and returns to the menu after
+    // adding
+    public void changeBudget() {
         input.nextLine();
-        System.out.println("Input your new budget:");
+        System.out.println("Enter your new budget:");
+
         double newBudget = input.nextDouble();
 
-        //set budget to the new budget
+        // set budget to the new budget
         budget.setBudget(newBudget);
 
-        //Confirm user with the new budget
-        System.out.println("Your new budget created! It is: $" + budget.getBudgetAmount() );
-        System.out.println("Your remaining budget is: $" +budget.getAmountRemaining());
-        
+        // Confirm the new budget
+        System.out.println("\nYour new budget has been set! It is: $" + budget.getBudgetAmount());
+        System.out.println("Your remaining budget is: $" + budget.getAmountRemaining());
+
         // Ask user to return to menu
         System.out.println("\nPress 'q' to return to the menu.");
         String choice = input.next();
@@ -132,6 +140,31 @@ public class BudgetManager {
             displayMenu();
             handleDisplayMenu();
         }
+
+    }
+
+    //EFFECTS: display expense record
+    public void displayExpenseRecord(){
+        System.out.println("\n a - Dsiplay all expense history");
+        System.out.println("c - Dsiplay the record by the category");
+        System.out.println("q - return to the menu");
+
+        String choice = input.next();
+        if (choice.equals("a")) {
+            displayAllRecord();
+        } else if (choice.equals("c")) {
+            displayByCategory();
+        } else if (choice.equals("q")) {
+            displayMenu();
+            handleDisplayMenu();
+        }
+    }
+
+    public void displayAllRecord(){
+        displayByCategory();
+    }
+
+    public void displayByCategory(){
 
     }
 }
