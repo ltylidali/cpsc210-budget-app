@@ -85,7 +85,7 @@ public class BudgetManager {
         System.out.println("\nPress 'a' to add more expenses.");
         System.out.println("Press 'q' to return to the menu.");
         String choice = input.next();
-        
+
         if (choice.equals("q")) {
             displayMenu();
             handleDisplayMenu();
@@ -94,8 +94,8 @@ public class BudgetManager {
         }
     }
 
-    // EFFECTS: select a category
-    public ExpenseCategory selectCategory() {
+    // EFFECTS: Displays category selection menu
+    private void showCategoryMenu() {
         System.out.println("Which category is it?");
         System.out.println("a: FOOD");
         System.out.println("b: CLOTHING");
@@ -103,10 +103,12 @@ public class BudgetManager {
         System.out.println("d: HOUSING");
         System.out.println("e: ENTERTAINMENT");
         System.out.println("f: OTHER");
-        System.out.print("> ");
+    }
 
+    // EFFECTS: select a category
+    public ExpenseCategory selectCategory() {
+        showCategoryMenu();
         String choice = input.next();
-
         switch (choice) {
             case "a":
                 return ExpenseCategory.FOOD;
@@ -180,9 +182,9 @@ public class BudgetManager {
         } else {
             System.out.println("\nExpense History:");
             for (Expense expense : budget.getExpenseList()) {
-                System.out.println("- " + expense.getExpenseName() +
-                        ", $" + expense.getExpenseAmount() +
-                        ", Category: " + expense.getExpenseCategory());
+                System.out.println("- " + expense.getExpenseName()
+                        + ", $" + expense.getExpenseAmount()
+                        + ", Category: " + expense.getExpenseCategory());
             }
 
             // Goes back to the expense record menu
@@ -207,8 +209,8 @@ public class BudgetManager {
             System.out.println("No expenses recorded in this category.");
         } else {
             for (Expense expense : categoryExpenses) {
-                System.out.println("- " + expense.getExpenseName() +
-                        ", $" + expense.getExpenseAmount());
+                System.out.println("- " + expense.getExpenseName()
+                        + ", $" + expense.getExpenseAmount());
             }
         }
 

@@ -7,13 +7,13 @@ public class Expense {
 
     /*
      * REQUIRES: expenseAmount >= 0; expenseName has a non-zero length;
-     * EFFECTS:  Initializes an expense with the given amount, name, and category.
+     * EFFECTS: Initializes an expense with the given amount, name, and category.
      */
     public Expense(double amount, String name, ExpenseCategory category) {
         this.expenseAmount = amount;
         this.expenseName = name;
         this.expenseCategory = category;
-        
+
     }
 
     /*
@@ -36,7 +36,7 @@ public class Expense {
     }
 
     /*
-     * REQUIRES:  category is not null
+     * REQUIRES: category is not null
      * MODIFIES: this
      * EFFECTS: change the category to the new input category
      */

@@ -39,7 +39,7 @@ public class Budget {
         amountRemaining = monthlyBudget - totalAmountSpend;
         expenseList.add(expense);
 
-        //need to throw error 
+        // need to throw error
     }
 
     /*
@@ -53,7 +53,6 @@ public class Budget {
         expenseList.remove(index);
         totalAmountSpend -= amount;
         amountRemaining = monthlyBudget - totalAmountSpend;
-
 
     }
 
@@ -92,7 +91,7 @@ public class Budget {
         amountRemaining = monthlyBudget - totalAmountSpend;
     }
 
-    public double getBudgetAmount(){
+    public double getBudgetAmount() {
         return monthlyBudget;
     }
 
@@ -104,7 +103,7 @@ public class Budget {
         return expenseList;
     }
 
-    public double getAmountRemaining(){
+    public double getAmountRemaining() {
         return amountRemaining;
     }
 
@@ -114,8 +113,8 @@ public class Budget {
      */
     public List<Expense> getListWithCategory(ExpenseCategory category) {
         List<Expense> categoryList = new ArrayList<>();
-        for (Expense expense: expenseList){
-            if (expense.getExpenseCategory().equals(category)){
+        for (Expense expense : expenseList) {
+            if (expense.getExpenseCategory().equals(category)) {
                 categoryList.add(expense);
             }
         }
@@ -128,8 +127,8 @@ public class Budget {
      */
     public double getExpenseAmountWithCategory(ExpenseCategory category) {
         double categoryAmount = 0;
-        for (Expense expense: expenseList){
-            if (expense.getExpenseCategory().equals(category)){
+        for (Expense expense : expenseList) {
+            if (expense.getExpenseCategory().equals(category)) {
                 categoryAmount += expense.getExpenseAmount();
             }
         }
