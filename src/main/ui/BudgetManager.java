@@ -81,12 +81,16 @@ public class BudgetManager {
         System.out.println(name + ", $" + amount + ", " + category);
         System.out.println("Your remaining budget is $" + budget.getAmountRemaining());
 
-        // Ask user to return to menu
-        System.out.println("\nPress 'q' to return to the menu.");
+        // Ask user to add new expense or return to menu
+        System.out.println("\nPress 'a' to add more expenses.");
+        System.out.println("Press 'q' to return to the menu.");
         String choice = input.next();
+        
         if (choice.equals("q")) {
             displayMenu();
             handleDisplayMenu();
+        } else if (choice.equals("a")) {
+            addNewExpense();
         }
     }
 
@@ -101,7 +105,7 @@ public class BudgetManager {
         System.out.println("f: OTHER");
         System.out.print("> ");
 
-        String choice = input.next().toLowerCase();
+        String choice = input.next();
 
         switch (choice) {
             case "a":
@@ -156,7 +160,7 @@ public class BudgetManager {
         System.out.println("p - Display category proportion");
         System.out.println("q - Return to the main menu");
 
-        String choice = input.next();
+        String choice = input.nextLine();
         if (choice.equals("a")) {
             displayAllRecord();
         } else if (choice.equals("c")) {
@@ -183,7 +187,7 @@ public class BudgetManager {
 
             // Goes back to the expense record menu
             System.out.println("\nPress 'q' to return to the previous menu.");
-            String choice = input.next();
+            String choice = input.nextLine();
             if (choice.equalsIgnoreCase("q")) {
                 displayExpenseRecord();
             }
@@ -210,7 +214,7 @@ public class BudgetManager {
 
         // Goes back to the expense record menu
         System.out.println("\nPress 'q' to return to the previous menu.");
-        String choice = input.next();
+        String choice = input.nextLine();
         if (choice.equalsIgnoreCase("q")) {
             displayExpenseRecord();
         }
@@ -238,7 +242,7 @@ public class BudgetManager {
 
         // Goes back to the expense record menu
         System.out.println("\nPress 'q' to return to the previous menu.");
-        String choice = input.next();
+        String choice = input.nextLine();
         if (choice.equalsIgnoreCase("q")) {
             displayExpenseRecord();
         }
@@ -249,7 +253,7 @@ public class BudgetManager {
         System.out.println("\nYour remaining budget is: $" + budget.getAmountRemaining());
 
         System.out.println("\nPress 'q' to return to the menu.");
-        String choice = input.next();
+        String choice = input.nextLine();
         if (choice.equals("q")) {
             displayMenu();
             handleDisplayMenu();
