@@ -50,6 +50,9 @@ public class BudgetManager {
             changeBudget();
         } else if (command.equals("d")) {
             displayExpenseRecord();
+        } else if (command.equals("r")) {
+            viewRemainBudget();
+
         }
     }
 
@@ -150,6 +153,7 @@ public class BudgetManager {
         System.out.println("\nSelect an option:");
         System.out.println("a - Display all expense history");
         System.out.println("c - Display expenses by category");
+        System.out.println("p - Display category proportion");
         System.out.println("q - Return to the main menu");
 
         String choice = input.next();
@@ -157,6 +161,8 @@ public class BudgetManager {
             displayAllRecord();
         } else if (choice.equals("c")) {
             displayByCategory();
+        } else if (choice.equals("p")) {
+            disPlayByProportion();
         } else if (choice.equals("q")) {
             displayMenu();
             handleDisplayMenu();
@@ -176,7 +182,7 @@ public class BudgetManager {
             }
 
             // Goes back to the expense record menu
-            System.out.println("\nPress 'q' to return to the menu.");
+            System.out.println("\nPress 'q' to return to the previous menu.");
             String choice = input.next();
             if (choice.equalsIgnoreCase("q")) {
                 displayExpenseRecord();
@@ -203,10 +209,51 @@ public class BudgetManager {
         }
 
         // Goes back to the expense record menu
-        System.out.println("\nPress 'q' to return to the menu.");
+        System.out.println("\nPress 'q' to return to the previous menu.");
         String choice = input.next();
         if (choice.equalsIgnoreCase("q")) {
             displayExpenseRecord();
         }
     }
+
+    // EFFECTS: Displays the proportion of spending by category
+    public void disPlayByProportion() {
+        System.out.println("\nSpending breakdown by category:");
+
+        double totalAmountSpend = budget.getTotalAmountSpend();
+
+        if (totalAmountSpend == 0) {
+            System.out.println("No expenses recorded yet.");
+        } else {
+            for (ExpenseCategory category : ExpenseCategory.values()) {
+                double categoryAmount = budget.getExpenseAmountWithCategory(category);
+                if (categoryAmount > 0) {
+                    double percentage = categoryAmount / totalAmountSpend * 100;
+                    System.out.printf("- %s $%.2f : %.2f%% of total spending%n",
+                            category, categoryAmount, percentage);
+
+                }
+            }
+        }
+
+        // Goes back to the expense record menu
+        System.out.println("\nPress 'q' to return to the previous menu.");
+        String choice = input.next();
+        if (choice.equalsIgnoreCase("q")) {
+            displayExpenseRecord();
+        }
+    }
+
+    // EFFECTS: Displays the remaining budget and allows returning to the menu
+    public void viewRemainBudget() {
+        System.out.println("\nYour remaining budget is: $" + budget.getAmountRemaining());
+
+        System.out.println("\nPress 'q' to return to the menu.");
+        String choice = input.next();
+        if (choice.equals("q")) {
+            displayMenu();
+            handleDisplayMenu();
+        }
+    }
+
 }
