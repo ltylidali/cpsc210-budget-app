@@ -38,33 +38,41 @@ public class BudgetManager {
         System.out.println("c - Change your budget");
         System.out.println("d - Display expense records");
         System.out.println("r - View remaining budget");
+        System.out.println("q - Quit");
     }
 
     // EFFECTS: processes user input for the display menu
     public void handleDisplayMenu() {
-        System.out.println("\nEnter your choice: ");
-        String command = input.next();
-        if (command.equals("a")) {
-            addNewExpense();
-        } else if (command.equals("c")) {
-            changeBudget();
-        } else if (command.equals("d")) {
-            displayExpenseRecord();
-        } else if (command.equals("r")) {
-            viewRemainBudget();
+        while (true) {
+            System.out.println("\nEnter your choice: ");
+            String command = input.next();
+            if (command.equals("a")) {
+                addNewExpense();
+            } else if (command.equals("c")) {
+                changeBudget();
+            } else if (command.equals("d")) {
+                displayExpenseRecord();
+            } else if (command.equals("r")) {
+                viewRemainBudget();
 
+            } else if (command.equals("q")) {
+                System.out.println("Goodbye!");
+                break;
+            } else {
+                System.out.println("Invalid choice, please try again.");
+            }
         }
+
     }
 
     // MODIFIES: this
     // EFFECTS: prompts user to enter a new expense and returns to the menu after
     // adding
     public void addNewExpense() {
-        input.nextLine();
         // name
         System.out.println("\nWhat is this expense?");
         System.out.println(">");
-        String name = input.nextLine();
+        String name = input.next();
 
         // amount
         System.out.println("How much does it cost?");
@@ -156,23 +164,29 @@ public class BudgetManager {
 
     // EFFECTS: Displays expense record menu and handles user input
     public void displayExpenseRecord() {
-        System.out.println("\nSelect an option:");
-        System.out.println("a - Display all expense history");
-        System.out.println("c - Display expenses by category");
-        System.out.println("p - Display category proportion");
-        System.out.println("q - Return to the main menu");
+        while (true) {
 
-        String choice = input.nextLine();
-        if (choice.equals("a")) {
-            displayAllRecord();
-        } else if (choice.equals("c")) {
-            displayByCategory();
-        } else if (choice.equals("p")) {
-            disPlayByProportion();
-        } else if (choice.equals("q")) {
-            displayMenu();
-            handleDisplayMenu();
+            System.out.println("\nSelect an option:");
+            System.out.println("a - Display all expense history");
+            System.out.println("c - Display expenses by category");
+            System.out.println("p - Display category proportion");
+            System.out.println("q - Return to the main menu");
+
+            String choice = input.next();
+            if (choice.equals("a")) {
+                displayAllRecord();
+            } else if (choice.equals("c")) {
+                displayByCategory();
+            } else if (choice.equals("p")) {
+                displayByProportion();
+            } else if (choice.equals("q")) {
+                displayMenu();
+                return;
+            } else {
+                System.out.println("Invalid choice, please try again.");
+            }
         }
+
     }
 
     // EFFECTS: Displays all recorded expenses
@@ -181,8 +195,10 @@ public class BudgetManager {
             System.out.println("\nNo expenses recorded yet.");
         } else {
             System.out.println("\nExpense History:");
+            int index = 0;
             for (Expense expense : budget.getExpenseList()) {
-                System.out.println("- " + expense.getExpenseName()
+                index++;
+                System.out.println(index + ". " + expense.getExpenseName()
                         + ", $" + expense.getExpenseAmount()
                         + ", Category: " + expense.getExpenseCategory());
             }
@@ -191,8 +207,10 @@ public class BudgetManager {
             System.out.println("\nPress 'q' to return to the previous menu.");
             String choice = input.nextLine();
             if (choice.equalsIgnoreCase("q")) {
-                displayExpenseRecord();
+                return;
             }
+
+            // Delete one record by the index
 
         }
 
@@ -223,7 +241,7 @@ public class BudgetManager {
     }
 
     // EFFECTS: Displays the proportion of spending by category
-    public void disPlayByProportion() {
+    public void displayByProportion() {
         System.out.println("\nSpending breakdown by category:");
 
         double totalAmountSpend = budget.getTotalAmountSpend();
@@ -254,8 +272,9 @@ public class BudgetManager {
     public void viewRemainBudget() {
         System.out.println("\nYour remaining budget is: $" + budget.getAmountRemaining());
 
+        // Ask user to return to menu
         System.out.println("\nPress 'q' to return to the menu.");
-        String choice = input.nextLine();
+        String choice = input.next();
         if (choice.equals("q")) {
             displayMenu();
             handleDisplayMenu();
