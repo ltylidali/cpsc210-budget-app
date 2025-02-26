@@ -21,3 +21,8 @@ This project is a **budget management application** designed to help users track
 - As a user, I want to be able to remove an expense from my spending list.
 - As a user, I want to be able to check how much of my monthly budget remains.
 - As a user, I want to be able to view a chart that shows the proportion of my spending.
+
+### Phase 2: Data Persistence
+
+- As a user, I want to be able to save my budget and expense records to a file so that I can reload them later.**
+- As a user, I want to be able to load my budget and expense records from a file so that I can resume my work exactly where I left off.**
