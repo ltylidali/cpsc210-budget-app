@@ -16,6 +16,8 @@ This project is a **budget management application** designed to help users track
 - The app provides an **overview of spending habits** to help users make better financial decisions.    
 
 ## User Stories
+### Phase 1: 
+
 - As a user, I want to be able to add an expense to my total spending and categorize it.
 - As a user, I want to be able to view a list of all my recorded expenses, including their categories and amounts.
 - As a user, I want to be able to remove an expense from my spending list.
@@ -24,5 +26,5 @@ This project is a **budget management application** designed to help users track
 
 ### Phase 2: Data Persistence
 
-- As a user, I want to be able to save my budget and expense records to a file so that I can reload them later.**
-- As a user, I want to be able to load my budget and expense records from a file so that I can resume my work exactly where I left off.**
+- As a user, I want to be able to save my budget and expense records to a file so that I can reload them later.
+- As a user, I want to be able to load my budget and expense records from a file so that I can resume my work exactly where I left off.
