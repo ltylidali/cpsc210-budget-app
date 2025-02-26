@@ -2,6 +2,7 @@ package ui;
 
 import static org.junit.jupiter.api.Assumptions.abort;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -204,17 +205,37 @@ public class BudgetManager {
             }
 
             // Goes back to the expense record menu
-            System.out.println("\nPress 'q' to return to the previous menu.");
-            String choice = input.nextLine();
+            System.out.println("\nPress 'd' to delete a record.");
+            System.out.println("Press 'q' to return to the previous menu.");
+            String choice = input.next();
             if (choice.equalsIgnoreCase("q")) {
                 return;
+            } else if (choice.equalsIgnoreCase("d")) {
+                deleteRecord();
             }
-
-            // Delete one record by the index
 
         }
 
     }
+
+    // EFFECTS: delete record by index
+    public void deleteRecord() {
+        System.out.println("Please enter the index of the record you want to delete");
+        int index = input.nextInt();
+        List<Expense> expenses = budget.getExpenseList();
+        Expense expense = expenses.get(index - 1);
+        expenses.remove(index - 1);
+        System.out.println("\n" + expense.getExpenseName() + " has been removed!");        
+        System.out.println("\nPress 'q' to return to the main menu.");
+        String choice = input.next();
+        if (choice.equalsIgnoreCase("q")) {
+            displayMenu();
+            handleDisplayMenu();
+        }
+
+    }
+
+    // EFFECTS: Displays all recorded expenses
 
     public void displayByCategory() {
 
@@ -226,8 +247,10 @@ public class BudgetManager {
         if (categoryExpenses.isEmpty()) {
             System.out.println("No expenses recorded in this category.");
         } else {
+            int index = 0;
             for (Expense expense : categoryExpenses) {
-                System.out.println("- " + expense.getExpenseName()
+                index++;
+                System.out.println(index + ". " + expense.getExpenseName()
                         + ", $" + expense.getExpenseAmount());
             }
         }
