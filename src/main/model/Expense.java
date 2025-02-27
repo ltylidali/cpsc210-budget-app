@@ -4,7 +4,7 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
-public class Expense implements Writable{
+public class Expense implements Writable {
     private double expenseAmount;
     private String expenseName;
     private ExpenseCategory expenseCategory;
@@ -61,9 +61,12 @@ public class Expense implements Writable{
     }
 
     @Override
-    public JSONObject toJson(){
-            return null;
-        
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", expenseName);
+        json.put("amount", expenseAmount);
+        json.put("category", expenseCategory.toString());
+        return json;
     }
 
 }
