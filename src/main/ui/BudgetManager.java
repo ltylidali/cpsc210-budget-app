@@ -141,7 +141,7 @@ public class BudgetManager {
     // EFFECTS: prompts user to set a new budget and returns to the menu after
     // adding
     public void changeBudget() {
-        input.nextLine();
+        input.next();
         System.out.println("Enter your new budget:");
 
         double newBudget = input.nextDouble();
@@ -257,7 +257,7 @@ public class BudgetManager {
 
         // Goes back to the expense record menu
         System.out.println("\nPress 'q' to return to the previous menu.");
-        String choice = input.nextLine();
+        String choice = input.next();
         if (choice.equalsIgnoreCase("q")) {
             displayExpenseRecord();
         }
@@ -285,7 +285,7 @@ public class BudgetManager {
 
         // Goes back to the expense record menu
         System.out.println("\nPress 'q' to return to the previous menu.");
-        String choice = input.nextLine();
+        String choice = input.next();
         if (choice.equalsIgnoreCase("q")) {
             displayExpenseRecord();
         }
