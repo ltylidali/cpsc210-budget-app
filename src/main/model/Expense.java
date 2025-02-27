@@ -1,6 +1,10 @@
 package model;
 
-public class Expense {
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class Expense implements Writable{
     private double expenseAmount;
     private String expenseName;
     private ExpenseCategory expenseCategory;
@@ -54,6 +58,12 @@ public class Expense {
 
     public ExpenseCategory getExpenseCategory() {
         return this.expenseCategory;
+    }
+
+    @Override
+    public JSONObject toJson(){
+            return null;
+        
     }
 
 }
