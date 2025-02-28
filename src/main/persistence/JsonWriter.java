@@ -33,17 +33,18 @@ public class JsonWriter {
     // EFFECTS: writes JSON representation of budget to file
     public void write(Budget budget) {
         JSONObject json = budget.toJson();
+        saveToFile(json.toString(TAB));
     }
 
     // MODIFIES: this
     // EFFECTS: closes writer
     public void close() {
-        // TODO:
+        writer.close();
     }
 
     // MODIFIES: this
     // EFFECTS: writes string to file
     private void saveToFile(String json) {
-        // TODO:
+        writer.print(json);
     }
 }

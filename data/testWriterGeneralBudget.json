@@ -1,0 +1,15 @@
+{
+    "expense records": [
+        {
+            "amount": 5,
+            "name": "Apple",
+            "category": "FOOD"
+        },
+        {
+            "amount": 150,
+            "name": "Suit",
+            "category": "CLOTHING"
+        }
+    ],
+    "budget": 2000
+}
