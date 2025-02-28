@@ -3,7 +3,12 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Budget {
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class Budget implements Writable {
     private double monthlyBudget;
     private ArrayList<Expense> expenseList;
     private double totalAmountSpend;
@@ -133,6 +138,25 @@ public class Budget {
             }
         }
         return categoryAmount;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("budget", monthlyBudget);
+        json.put("expense records", expenseListTJsonArray());
+        return json;
+    }
+
+    // EFFECTS: returns things in this budget as a JSON array
+    private JSONArray expenseListTJsonArray() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Expense e : expenseList) {
+            jsonArray.put(e.toJson());
+        }
+
+        return jsonArray;
     }
 
 }

@@ -20,7 +20,7 @@ public class JsonReader {
 
     // EFFECTS: reads budget from file and returns it;
     // throws IOException if an error occurs reading data from file
-    public Budget read() {
+    public Budget read() throws IOException{
         // TODO
         return null;
     }

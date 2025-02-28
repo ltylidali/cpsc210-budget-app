@@ -1,7 +1,10 @@
 package persistence;
 
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
+
+import org.json.JSONObject;
 
 import model.Budget;
 
@@ -21,16 +24,15 @@ public class JsonWriter {
 
     // MODIFIES: this
     // EFFECTS: opens writer; throws FileNotFoundException if destination file
-    // cannot
-    // be opened for writing
+    // cannot be opened for writing
     public void open() throws FileNotFoundException {
-        // TODO:
+        writer = new PrintWriter(new File(destination));
     }
 
     // MODIFIES: this
     // EFFECTS: writes JSON representation of budget to file
     public void write(Budget budget) {
-        // TODO:
+        JSONObject json = budget.toJson();
     }
 
     // MODIFIES: this
