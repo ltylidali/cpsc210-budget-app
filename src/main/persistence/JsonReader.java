@@ -29,6 +29,9 @@ public class JsonReader {
     // throws IOException if an error occurs reading data from file
     public Budget read() throws IOException{
         String jsonData = readFile(source);
+        if (jsonData.trim().isEmpty()) {
+            throw new IOException();
+        }
         JSONObject jsonObject = new JSONObject(jsonData);
         return parseBudget(jsonObject);
     }

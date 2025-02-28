@@ -2,6 +2,7 @@ package ui;
 
 import static org.junit.jupiter.api.Assumptions.abort;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -9,18 +10,72 @@ import java.util.Scanner;
 import model.Budget;
 import model.Expense;
 import model.ExpenseCategory;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 public class BudgetManager {
+    private static final String JSON_STORE = "./data/budget.json";
     private Budget budget;
     private Scanner input;
+    private JsonReader jsonReader;
+    private JsonWriter jsonWriter;
 
     // EFFECTS: runs the budget manager app
     public BudgetManager() {
         input = new Scanner(System.in);
-        setBudget();
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
+        recoverData();
         displayMenu();
         handleDisplayMenu();
 
+    }
+
+    // MODIFIES: this
+    // EFFECTS: asks user whether to recover the last saved budget or start fresh
+    public void recoverData() {
+        while (true) {
+            System.out.println("Would you like to recover the data from last time? (y/n)");
+            String choice = input.next().toLowerCase();
+            if (choice.equals("y")) {
+                try {
+                    loadBudget();
+                    System.out.println("Your budget remains is $" + budget.getAmountRemaining());
+                    System.out.println("Press 'q' to return to the menu.");
+
+                    while (true) {
+                        String returnChoice = input.next();
+                        if (returnChoice.equals("q")) {
+                            return;
+                        } else {
+                            System.out.println("Invalid input. Please press 'q' to return.");
+                        }
+                    }
+
+                } catch (IOException e) {
+                    System.out.println("No previous budget data found. Starting a new budget.");
+                    setBudget();
+                    return;
+                }
+            } else if (choice.equals("n")) {
+                System.out.println("Starting a new monthly budget.");
+                setBudget();
+                return;
+            } else {
+                System.out.println("Invalid input. Please enter 'y' or 'n'.");
+            }
+        }
+
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads budget from file and displays the remaining budget
+    public void loadBudget() throws IOException {
+        budget = jsonReader.read();
+        if (budget == null) {
+            throw new IOException();
+        }
+        System.out.println("Successfully loaded your budget.");
     }
 
     // MODIFIES: this
@@ -225,7 +280,7 @@ public class BudgetManager {
         List<Expense> expenses = budget.getExpenseList();
         Expense expense = expenses.get(index - 1);
         expenses.remove(index - 1);
-        System.out.println("\n" + expense.getExpenseName() + " has been removed!");        
+        System.out.println("\n" + expense.getExpenseName() + " has been removed!");
         System.out.println("\nPress 'q' to return to the main menu.");
         String choice = input.next();
         if (choice.equalsIgnoreCase("q")) {

@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import org.json.JSONArray;
@@ -105,7 +106,7 @@ public class Budget implements Writable {
     }
 
     public List<Expense> getExpenseList() {
-        return expenseList;
+        return Collections.unmodifiableList(expenseList);
     }
 
     public double getAmountRemaining() {
