@@ -114,6 +114,7 @@ public class BudgetManager {
                 viewRemainBudget();
             } else if (command.equals("s")) {
                 saveBudget();
+                displayMenu();
             } else if (command.equals("q")) {
                 promptSaveBeforeExit();
                 break;
@@ -373,7 +374,7 @@ public class BudgetManager {
         } catch (FileNotFoundException e) {
             System.out.println("Error: Unable to save budget.");
         }
-        displayMenu();
+        
     }
 
     // EFFECTS: prompts the user to save before exiting
