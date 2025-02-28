@@ -1,0 +1,15 @@
+{
+    "budget": 5000,
+    "expenses": [
+        {
+            "amount": 5,
+            "name": "apple",
+            "category": "FOOD"
+        },
+        {
+            "amount": 5,
+            "name": "pencil",
+            "category": "ENTERTAINMENT"
+        }
+    ]
+}

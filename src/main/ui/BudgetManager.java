@@ -2,6 +2,7 @@ package ui;
 
 import static org.junit.jupiter.api.Assumptions.abort;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -94,6 +95,7 @@ public class BudgetManager {
         System.out.println("c - Change your budget");
         System.out.println("d - Display expense records");
         System.out.println("r - View remaining budget");
+        System.out.println("s - Save budget");
         System.out.println("q - Quit");
     }
 
@@ -110,9 +112,10 @@ public class BudgetManager {
                 displayExpenseRecord();
             } else if (command.equals("r")) {
                 viewRemainBudget();
-
+            } else if (command.equals("s")) {
+                saveBudget();
             } else if (command.equals("q")) {
-                System.out.println("Goodbye!");
+                promptSaveBeforeExit();
                 break;
             } else {
                 System.out.println("Invalid choice, please try again.");
@@ -357,6 +360,28 @@ public class BudgetManager {
             displayMenu();
             handleDisplayMenu();
         }
+    }
+
+    // EFFECTS: Saves the current budget to a file
+    private void saveBudget() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(budget);
+            jsonWriter.close();
+            System.out.println("Your budget has been saved successfully!");
+        } catch (FileNotFoundException e) {
+            System.out.println("Error: Unable to save budget.");
+        }
+    }
+
+    // EFFECTS: prompts the user to save before exiting
+    private void promptSaveBeforeExit() {
+        System.out.println("Would you like to save your budget before exiting? (y/n)");
+        String choice = input.next().toLowerCase();
+        if (choice.equals("y")) {
+            saveBudget();
+        }
+        System.out.println("Goodbye!");
     }
 
 }
