@@ -369,9 +369,11 @@ public class BudgetManager {
             jsonWriter.write(budget);
             jsonWriter.close();
             System.out.println("Your budget has been saved successfully!");
+        
         } catch (FileNotFoundException e) {
             System.out.println("Error: Unable to save budget.");
         }
+        displayMenu();
     }
 
     // EFFECTS: prompts the user to save before exiting
@@ -380,8 +382,10 @@ public class BudgetManager {
         String choice = input.next().toLowerCase();
         if (choice.equals("y")) {
             saveBudget();
+            
         }
         System.out.println("Goodbye!");
+        System.exit(0);
     }
 
 }

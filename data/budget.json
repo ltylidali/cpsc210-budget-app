@@ -1,15 +1,20 @@
 {
-    "budget": 5000,
+    "budget": 40000,
     "expenses": [
         {
-            "amount": 5,
-            "name": "apple",
-            "category": "FOOD"
+            "amount": 34997,
+            "name": "ca",
+            "category": "OTHER"
         },
         {
-            "amount": 5,
-            "name": "pencil",
-            "category": "ENTERTAINMENT"
+            "amount": 100,
+            "name": "fuel",
+            "category": "OTHER"
+        },
+        {
+            "amount": 5000,
+            "name": "tax",
+            "category": "OTHER"
         }
     ]
 }
