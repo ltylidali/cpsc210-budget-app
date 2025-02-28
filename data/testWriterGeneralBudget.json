@@ -1,5 +1,6 @@
 {
-    "expense records": [
+    "budget": 2000,
+    "expenses": [
         {
             "amount": 5,
             "name": "Apple",
@@ -10,6 +11,5 @@
             "name": "Suit",
             "category": "CLOTHING"
         }
-    ],
-    "budget": 2000
+    ]
 }

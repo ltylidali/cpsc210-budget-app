@@ -144,7 +144,7 @@ public class Budget implements Writable {
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("budget", monthlyBudget);
-        json.put("expense records", expenseListTJsonArray());
+        json.put("expenses", expenseListTJsonArray());
         return json;
     }
 
