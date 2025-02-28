@@ -11,6 +11,7 @@ import org.json.JSONObject;
 
 import model.Budget;
 import model.ExpenseCategory;
+import model.Expense;
 
 /*Represents a reader that reads workroom from JSON data stored in file
  * Modeled after JsonReader in the CPSC 210 JsonSerializationDemo
