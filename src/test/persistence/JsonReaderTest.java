@@ -31,6 +31,17 @@ public class JsonReaderTest extends JsonTest {
     }
 
     @Test
+    void testReaderEmptyFile(){
+        JsonReader reader = new JsonReader("./data/testReaderEmptyFile.json");
+        try {
+            Budget budget = reader.read();
+            fail("IOException expected");
+        } catch (IOException e) {
+            
+        }
+    }
+
+    @Test
     void testReaderEmptyBudget(){
         JsonReader reader = new JsonReader("./data/testReaderEmptyBudget.json");
         try {
