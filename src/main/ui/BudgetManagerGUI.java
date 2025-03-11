@@ -85,6 +85,7 @@ public class BudgetManagerGUI extends JFrame {
         JButton noButton = new JButton("No");
 
         yesButton.addActionListener(e -> handleYesClick());
+        noButton.addActionListener(e -> handleNoClick());
 
         questionPanel.add(questionLabel);
         questionPanel.add(yesButton);
@@ -112,6 +113,25 @@ public class BudgetManagerGUI extends JFrame {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: Prompts user to enter a new budget, updates budget label and menu
+    private void handleNoClick() {
+        String input = JOptionPane.showInputDialog(this, "Enter your new budget:", "New Budget",
+                JOptionPane.PLAIN_MESSAGE);
+
+        if (input != null) {
+            try {
+                double newBudgetAmount = Double.parseDouble(input);
+                budget = new Budget(newBudgetAmount);
+                budgetStatusLabel.setText("Your new budget is: $" + budget.getBudgetAmount());
+                menuPanel.setVisible(true);
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this, "Invalid input. Please enter a valid number.", "Error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+
     /**
      * MODIFIES: this
      * EFFECTS: Creates the main menu panel with a dropdown menu for user actions.
@@ -135,7 +155,7 @@ public class BudgetManagerGUI extends JFrame {
                 "Save budget",
                 "Quit"
         };
-        
+
         menuDropdown = new JComboBox<>(menuOptions);
         menuDropdown.setAlignmentX(CENTER_ALIGNMENT);
         menuPanel.add(menuDropdown);
