@@ -10,6 +10,11 @@
             "amount": 27,
             "name": "tissues",
             "category": "CLOTHING"
+        },
+        {
+            "amount": 200,
+            "name": "suit coat",
+            "category": "CLOTHING"
         }
     ]
 }

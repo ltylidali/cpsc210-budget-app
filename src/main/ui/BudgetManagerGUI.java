@@ -1,6 +1,7 @@
 package ui;
 
 import java.io.IOException;
+import java.util.List;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -11,10 +12,16 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
 
 import model.Budget;
+import model.Expense;
 import model.ExpenseCategory;
 import persistence.JsonReader;
+import java.io.FileNotFoundException;
+import persistence.JsonWriter;
 
 /*
  * BudgetManagerGUI represents the graphical user interface for the Budget Manager application.
@@ -155,8 +162,8 @@ public class BudgetManagerGUI extends JFrame {
                 "Add a new expense",
                 "Change your budget",
                 "Display expense records",
-                "Save budget",
-                "Quit"
+                "Save budget"
+                
         };
 
         menuDropdown = new JComboBox<>(menuOptions);
@@ -190,6 +197,12 @@ public class BudgetManagerGUI extends JFrame {
                 break;
             case "Change your budget":
                 promptNewBudget();
+                break;
+            case "Display expense records":
+                handleDisplayRecords();
+                break;
+            case "Save budget":
+                saveBudget();
                 break;
             default:
                 JOptionPane.showMessageDialog(this, "You selected: " + selectedOption);
@@ -251,5 +264,153 @@ public class BudgetManagerGUI extends JFrame {
 
         // Update budget status label
         budgetStatusLabel.setText("Expense added! Remaining budget: $" + budget.getAmountRemaining());
+    }
+
+    /**
+     * EFFECTS: Prompts the user with options for viewing expense records.
+     */
+    private void handleDisplayRecords() {
+        String[] options = { "Show all expenses", "Filter by category", "Show spending breakdown" };
+        String selectedOption = (String) JOptionPane.showInputDialog(
+                this, "Choose an option:", "Expense Records",
+                JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+
+        if (selectedOption == null) {
+            return; // User canceled
+        }
+
+        switch (selectedOption) {
+            case "Show all expenses":
+                displayAllExpenses();
+                break;
+            case "Filter by category":
+                displayExpensesByCategory();
+                break;
+            case "Show spending breakdown":
+                displaySpendingBreakdown();
+                break;
+        }
+    }
+
+    /**
+     * EFFECTS: Displays a list of expenses in a table format.
+     */
+    private void displayExpensesTable(List<Expense> expenses, String title) {
+        if (expenses.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No expenses recorded yet.");
+            return;
+        }
+
+        // Define column headers
+        String[] columnNames = { "Index", "Name", "Amount ($)", "Category" };
+
+        // Create table model
+        DefaultTableModel tableModel = new DefaultTableModel(columnNames, 0);
+
+        // Populate table with expenses
+        int index = 1;
+        for (Expense expense : expenses) {
+            Object[] rowData = {
+                    index++,
+                    expense.getExpenseName(),
+                    expense.getExpenseAmount(),
+                    expense.getExpenseCategory()
+            };
+            tableModel.addRow(rowData);
+        }
+
+        // Create table and wrap it in a scrollable pane
+        JTable expenseTable = new JTable(tableModel);
+        JScrollPane scrollPane = new JScrollPane(expenseTable);
+
+        // Show table in a dialog
+        JOptionPane.showMessageDialog(this, scrollPane, title, JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    /**
+     * EFFECTS: Displays all recorded expenses in a table format.
+     */
+    private void displayAllExpenses() {
+        displayExpensesTable(budget.getExpenseList(), "Expense History");
+    }
+
+    /**
+     * EFFECTS: Displays expenses filtered by category.
+     */
+    private void displayExpensesByCategory() {
+        String[] categories = { "FOOD", "CLOTHING", "EDUCATION", "HOUSING", "ENTERTAINMENT", "OTHER" };
+        String selectedCategory = (String) JOptionPane.showInputDialog(
+                this, "Select a category:", "Filter by Category",
+                JOptionPane.QUESTION_MESSAGE, null, categories, categories[0]);
+
+        if (selectedCategory == null) {
+            return; // User canceled
+        }
+
+        ExpenseCategory category = ExpenseCategory.valueOf(selectedCategory);
+        List<Expense> filteredExpenses = budget.getListWithCategory(category);
+
+        displayExpensesTable(filteredExpenses, "Filtered Expenses: " + category);
+    }
+
+    /**
+     * EFFECTS: Displays spending breakdown by category using an ASCII bar chart
+     * with proper alignment.
+     */
+    private void displaySpendingBreakdown() {
+        if (budget.getTotalAmountSpend() == 0) {
+            JOptionPane.showMessageDialog(this, "No expenses recorded yet.");
+            return;
+        }
+
+        StringBuilder sb = new StringBuilder("<html><pre>Spending breakdown:<br>");
+
+        int maxCategoryLength = 12; // Adjust for proper spacing
+
+        for (ExpenseCategory category : ExpenseCategory.values()) {
+            double categoryAmount = budget.getExpenseAmountWithCategory(category);
+            if (categoryAmount > 0) {
+                double percentage = (categoryAmount / budget.getTotalAmountSpend()) * 100;
+                int barLength = (int) (percentage / 5); // Scale bar length (adjust as needed)
+
+                // Ensuring categories align properly by padding with spaces
+                String formattedCategory = String.format("%-" + maxCategoryLength + "s", category.toString());
+
+                sb.append(formattedCategory)
+                        .append(" | ")
+                        .append("<font style='background-color:black;color:black;'>")
+                        .append("█".repeat(barLength))
+                        .append("</font>")
+                        .append(String.format(" (%.2f%%, $%.2f)<br>", percentage, categoryAmount));
+            }
+        }
+
+        sb.append("</pre></html>");
+
+        JOptionPane.showMessageDialog(this, sb.toString(), "Spending Breakdown", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    /**
+     * EFFECTS: Saves the current budget to a file and displays a confirmation
+     * message.
+     */
+    private void saveBudget() {
+        if (budget == null) {
+            JOptionPane.showMessageDialog(this, "No budget set. Please set a budget first.", "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        try {
+            JsonWriter jsonWriter = new JsonWriter("./data/budget.json");
+            jsonWriter.open();
+            jsonWriter.write(budget);
+            jsonWriter.close();
+            JOptionPane.showMessageDialog(this, "Your budget has been saved successfully!", "Save Budget",
+                    JOptionPane.INFORMATION_MESSAGE);
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(this, "Error: Unable to save budget.", "Save Budget",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }
 }
