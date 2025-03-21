@@ -49,6 +49,14 @@ public class BudgetManagerGUI extends JFrame {
         jsonReader = new JsonReader("./data/budget.json");
         loadMainPanel();
 
+        // Add custom window closing behavior
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                promptSaveBeforeExit();
+            }
+        });
+
         setVisible(true);
     }
 
@@ -163,7 +171,7 @@ public class BudgetManagerGUI extends JFrame {
                 "Change your budget",
                 "Display expense records",
                 "Save budget"
-                
+
         };
 
         menuDropdown = new JComboBox<>(menuOptions);
@@ -411,6 +419,26 @@ public class BudgetManagerGUI extends JFrame {
         } catch (FileNotFoundException e) {
             JOptionPane.showMessageDialog(this, "Error: Unable to save budget.", "Save Budget",
                     JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    /**
+     * EFFECTS: Asks the user whether they want to save the budget before exiting.
+     * If "Yes", saves the budget. If "No", exits without saving. If "Cancel", does
+     * nothing.
+     */
+    private void promptSaveBeforeExit() {
+        int choice = JOptionPane.showConfirmDialog(this,
+                "Would you like to save your budget before exiting?",
+                "Save Before Exit",
+                JOptionPane.YES_NO_CANCEL_OPTION,
+                JOptionPane.QUESTION_MESSAGE);
+
+        if (choice == JOptionPane.YES_OPTION) {
+            saveBudget();
+            System.exit(0);
+        } else if (choice == JOptionPane.NO_OPTION) {
+            System.exit(0);
         }
     }
 }

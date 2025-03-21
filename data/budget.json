@@ -15,6 +15,11 @@
             "amount": 200,
             "name": "suit coat",
             "category": "CLOTHING"
+        },
+        {
+            "amount": 2000,
+            "name": "rent",
+            "category": "HOUSING"
         }
     ]
 }
