@@ -28,3 +28,21 @@ This project is a **budget management application** designed to help users track
 
 - As a user, I want to be able to save my budget and expense records to a file so that I can reload them later.
 - As a user, I want to be able to load my budget and expense records from a file so that I can resume my work exactly where I left off.
+
+# Instructions for End User
+
+- **Add a new expense:**  
+  Select **"Add a new expense"** from the menu, click **"OK"**, and enter the **name, amount, and category** when prompted.
+
+- **View expenses:**  
+  Select **"Display expense records"**, then choose:
+  - **Show all expenses** – View a table of all recorded expenses.
+  - **Filter by category** – View expenses in a specific category.
+  - **Show spending breakdown** – View an ASCII bar chart of spending proportions.
+
+- **Save and Load Budget:**  
+  - Select **"Save Budget"** to store your data.  
+  - On startup, choose **"Yes"** to recover the last saved budget or **"No"** to start fresh.
+
+- **Exit & Save Prompt:**  
+  When closing the application, you’ll be asked if you want to save your budget before exiting.
