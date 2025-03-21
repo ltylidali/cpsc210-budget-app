@@ -13,6 +13,7 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
 import model.Budget;
+import model.ExpenseCategory;
 import persistence.JsonReader;
 
 /*
@@ -85,7 +86,7 @@ public class BudgetManagerGUI extends JFrame {
         JButton noButton = new JButton("No");
 
         yesButton.addActionListener(e -> handleYesClick());
-        noButton.addActionListener(e -> handleNoClick());
+        noButton.addActionListener(e -> promptNewBudget());
 
         questionPanel.add(questionLabel);
         questionPanel.add(yesButton);
@@ -113,9 +114,12 @@ public class BudgetManagerGUI extends JFrame {
         }
     }
 
-    // MODIFIES: this
-    // EFFECTS: Prompts user to enter a new budget, updates budget label and menu
-    private void handleNoClick() {
+    /**
+     * MODIFIES: budget
+     * EFFECTS: Prompts user to enter a new budget, updates budget label and shows
+     * menu.
+     */
+    private void promptNewBudget() {
         String input = JOptionPane.showInputDialog(this, "Enter your new budget:", "New Budget",
                 JOptionPane.PLAIN_MESSAGE);
 
@@ -151,16 +155,101 @@ public class BudgetManagerGUI extends JFrame {
                 "Add a new expense",
                 "Change your budget",
                 "Display expense records",
-                "View remaining budget",
                 "Save budget",
                 "Quit"
         };
 
         menuDropdown = new JComboBox<>(menuOptions);
         menuDropdown.setAlignmentX(CENTER_ALIGNMENT);
-        menuPanel.add(menuDropdown);
+
+        JButton okButton = new JButton("OK");
+        okButton.setAlignmentX(CENTER_ALIGNMENT);
+
+        okButton.addActionListener(e -> handleMenuSelection());
+
+        JPanel selectionPanel = new JPanel();
+        selectionPanel.add(menuDropdown);
+        selectionPanel.add(okButton);
+
+        menuPanel.add(selectionPanel);
+
         return menuPanel;
 
     }
 
+    /**
+     * EFFECTS: Handles the user's selection from the dropdown when "OK" is clicked.
+     * Triggers the corresponding action based on user choice.
+     */
+    private void handleMenuSelection() {
+        String selectedOption = (String) menuDropdown.getSelectedItem();
+
+        switch (selectedOption) {
+            case "Add a new expense":
+                handleAddExpense(); // Reusing the budget prompt method
+                break;
+            case "Change your budget":
+                promptNewBudget();
+                break;
+            default:
+                JOptionPane.showMessageDialog(this, "You selected: " + selectedOption);
+                break;
+        }
+    }
+
+    /**
+     * MODIFIES: budget
+     * EFFECTS: Prompts the user for expense details and adds a new expense to the
+     * budget.
+     */
+    private void handleAddExpense() {
+        if (budget == null) {
+            JOptionPane.showMessageDialog(this, "No budget set. Please set a budget first.", "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        // Prompt for expense name
+        String expenseName = JOptionPane.showInputDialog(this, "Enter the expense name:", "New Expense",
+                JOptionPane.PLAIN_MESSAGE);
+        if (expenseName == null || expenseName.trim().isEmpty()) {
+            return; // User canceled or entered an empty name
+        }
+
+        // Prompt for expense amount
+        String expenseAmountStr = JOptionPane.showInputDialog(this, "Enter the expense amount:", "New Expense",
+                JOptionPane.PLAIN_MESSAGE);
+        if (expenseAmountStr == null) {
+            return; // User canceled
+        }
+
+        double expenseAmount;
+        try {
+            expenseAmount = Double.parseDouble(expenseAmountStr);
+            if (expenseAmount <= 0) {
+                JOptionPane.showMessageDialog(this, "Please enter a valid positive amount.", "Error",
+                        JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Invalid input. Please enter a number.", "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        // Prompt for category selection
+        String[] categories = { "FOOD", "CLOTHING", "EDUCATION", "HOUSING", "ENTERTAINMENT", "OTHER" };
+        String selectedCategory = (String) JOptionPane.showInputDialog(this, "Select a category:", "Expense Category",
+                JOptionPane.QUESTION_MESSAGE, null, categories, categories[0]);
+
+        if (selectedCategory == null) {
+            return; // User canceled
+        }
+
+        // Add expense to budget
+        budget.addNewExpense(expenseName, expenseAmount, ExpenseCategory.valueOf(selectedCategory));
+
+        // Update budget status label
+        budgetStatusLabel.setText("Expense added! Remaining budget: $" + budget.getAmountRemaining());
+    }
 }
