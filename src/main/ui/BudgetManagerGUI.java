@@ -178,7 +178,7 @@ public class BudgetManagerGUI extends JFrame {
         String[] menuOptions = {
                 "Select an option",
                 "Add a new expense",
-                "Change your budget",
+                "Start a new budget",
                 "Display expense records",
                 "Save budget"
 
@@ -213,7 +213,7 @@ public class BudgetManagerGUI extends JFrame {
             case "Add a new expense":
                 handleAddExpense(); // Reusing the budget prompt method
                 break;
-            case "Change your budget":
+            case "Start a new budget":
                 promptNewBudget();
                 break;
             case "Display expense records":
