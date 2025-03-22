@@ -11,6 +11,10 @@ import model.ExpenseCategory;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
+/*
+ * BudgetManager represents the user interface for the Budget Manager application.
+ * It allows users to load a previous budget, set a new budget, and navigate through different menu options.
+ */
 public class BudgetManager {
     private static final String JSON_STORE = "./data/budget.json";
     private Budget budget;
