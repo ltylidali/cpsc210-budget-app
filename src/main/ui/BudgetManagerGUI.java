@@ -5,6 +5,7 @@ import java.util.List;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -15,7 +16,8 @@ import javax.swing.WindowConstants;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
-
+import javax.swing.ImageIcon;
+import java.awt.Image;
 import model.Budget;
 import model.Expense;
 import model.ExpenseCategory;
@@ -66,8 +68,17 @@ public class BudgetManagerGUI extends JFrame {
      * and menu panel.
      */
     private void loadMainPanel() {
+
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        ImageIcon originalIcon = new ImageIcon("./data/logo.png");
+        Image scaledImage = originalIcon.getImage().getScaledInstance(150, 150, Image.SCALE_SMOOTH);
+        ImageIcon logo = new ImageIcon(scaledImage);
+
+        JLabel logoLabel = new JLabel(logo);
+        logoLabel.setAlignmentX(CENTER_ALIGNMENT);
+        panel.add(logoLabel);
+        panel.add(Box.createVerticalStrut(10));
 
         JLabel welcomeLabel = new JLabel("Welcome to Budget Manager");
         welcomeLabel.setAlignmentX(CENTER_ALIGNMENT);
@@ -261,7 +272,7 @@ public class BudgetManagerGUI extends JFrame {
         // Prompt for category selection
         String[] categories = { "FOOD", "CLOTHING", "EDUCATION", "HOUSING", "ENTERTAINMENT", "OTHER" };
         String selectedCategory = (String) JOptionPane.showInputDialog(this, "Select a category:", "Expense Category",
-                JOptionPane.QUESTION_MESSAGE, null, categories, categories[0]);
+                JOptionPane.QUESTION_MESSAGE, getStandardIcon(), categories, categories[0]);
 
         if (selectedCategory == null) {
             return; // User canceled
@@ -281,7 +292,7 @@ public class BudgetManagerGUI extends JFrame {
         String[] options = { "Show all expenses", "Filter by category", "Show spending breakdown" };
         String selectedOption = (String) JOptionPane.showInputDialog(
                 this, "Choose an option:", "Expense Records",
-                JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+                JOptionPane.QUESTION_MESSAGE, getStandardIcon(), options, options[0]);
 
         if (selectedOption == null) {
             return; // User canceled
@@ -349,7 +360,7 @@ public class BudgetManagerGUI extends JFrame {
         String[] categories = { "FOOD", "CLOTHING", "EDUCATION", "HOUSING", "ENTERTAINMENT", "OTHER" };
         String selectedCategory = (String) JOptionPane.showInputDialog(
                 this, "Select a category:", "Filter by Category",
-                JOptionPane.QUESTION_MESSAGE, null, categories, categories[0]);
+                JOptionPane.QUESTION_MESSAGE, getStandardIcon(), categories, categories[0]);
 
         if (selectedCategory == null) {
             return; // User canceled
@@ -428,11 +439,13 @@ public class BudgetManagerGUI extends JFrame {
      * nothing.
      */
     private void promptSaveBeforeExit() {
+    
         int choice = JOptionPane.showConfirmDialog(this,
                 "Would you like to save your budget before exiting?",
                 "Save Before Exit",
                 JOptionPane.YES_NO_CANCEL_OPTION,
-                JOptionPane.QUESTION_MESSAGE);
+                JOptionPane.QUESTION_MESSAGE,
+                getStandardIcon());
 
         if (choice == JOptionPane.YES_OPTION) {
             saveBudget();
@@ -440,5 +453,14 @@ public class BudgetManagerGUI extends JFrame {
         } else if (choice == JOptionPane.NO_OPTION) {
             System.exit(0);
         }
+    }
+
+    /**
+     * EFFECTS: Loads and returns a resized version of the application icon (60x60).
+     */
+    private ImageIcon getStandardIcon() {
+        ImageIcon originalIcon = new ImageIcon("./data/logo.png");
+        Image scaledImage = originalIcon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
+        return new ImageIcon(scaledImage);
     }
 }
