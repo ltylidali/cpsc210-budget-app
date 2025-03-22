@@ -20,6 +20,11 @@
             "amount": 2000,
             "name": "rent",
             "category": "HOUSING"
+        },
+        {
+            "amount": 1,
+            "name": "skjksv",
+            "category": "FOOD"
         }
     ]
 }

@@ -10,7 +10,7 @@ import model.ExpenseCategory;
  */
 public class JsonTest {
 
-    protected void checkExpense(String name, Double amount, ExpenseCategory category, Expense expense ){
+    protected void checkExpense(String name, Double amount, ExpenseCategory category, Expense expense) {
         assertEquals(name, expense.getExpenseName());
         assertEquals(amount, expense.getExpenseAmount(), 0.01);
         assertEquals(category, expense.getExpenseCategory());

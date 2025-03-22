@@ -5,7 +5,6 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -31,22 +30,22 @@ public class JsonReaderTest extends JsonTest {
     }
 
     @Test
-    void testReaderEmptyFile(){
+    void testReaderEmptyFile() {
         JsonReader reader = new JsonReader("./data/testReaderEmptyFile.json");
         try {
             Budget budget = reader.read();
             fail("IOException expected");
         } catch (IOException e) {
-            
+            //
         }
     }
 
     @Test
-    void testReaderEmptyBudget(){
+    void testReaderEmptyBudget() {
         JsonReader reader = new JsonReader("./data/testReaderEmptyBudget.json");
         try {
             Budget budget = reader.read();
-            assertEquals(2000, budget.getBudgetAmount(),0.01);
+            assertEquals(2000, budget.getBudgetAmount(), 0.01);
             assertTrue(budget.getExpenseList().isEmpty());
         } catch (IOException e) {
             fail("Couldn't read from file");
@@ -54,11 +53,11 @@ public class JsonReaderTest extends JsonTest {
     }
 
     @Test
-    void testReaderGeneralBudget(){
+    void testReaderGeneralBudget() {
         JsonReader reader = new JsonReader("./data/testReaderGeneralBudget.json");
         try {
             Budget budget = reader.read();
-            assertEquals(2000, budget.getBudgetAmount(),0.01);
+            assertEquals(2000, budget.getBudgetAmount(), 0.01);
             List<Expense> expenseList = budget.getExpenseList();
             assertEquals(2, expenseList.size());
             checkExpense("Apple", 5.0, ExpenseCategory.FOOD, expenseList.get(0));

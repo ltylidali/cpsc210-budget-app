@@ -1,9 +1,5 @@
 package model;
 
-import model.ExpenseCategory;
-import model.Expense;
-import model.Budget;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;

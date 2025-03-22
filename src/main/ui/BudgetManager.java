@@ -1,10 +1,7 @@
 package ui;
 
-import static org.junit.jupiter.api.Assumptions.abort;
-
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -35,38 +32,59 @@ public class BudgetManager {
     // MODIFIES: this
     // EFFECTS: asks user whether to recover the last saved budget or start fresh
     public void recoverData() {
-        while (true) {
-            System.out.println("Would you like to recover the data from last time? (y/n)");
-            String choice = input.next().toLowerCase();
-            if (choice.equals("y")) {
-                try {
-                    loadBudget();
-                    System.out.println("Your budget remains is $" + budget.getAmountRemaining());
-                    System.out.println("Press 'q' to return to the menu.");
+        System.out.println("Would you like to recover the data from last time? (y/n)");
+        String choice = getYesOrNoInput();
 
-                    while (true) {
-                        String returnChoice = input.next();
-                        if (returnChoice.equals("q")) {
-                            return;
-                        } else {
-                            System.out.println("Invalid input. Please press 'q' to return.");
-                        }
-                    }
-
-                } catch (IOException e) {
-                    System.out.println("No previous budget data found. Starting a new budget.");
-                    setBudget();
-                    return;
-                }
-            } else if (choice.equals("n")) {
-                System.out.println("Starting a new monthly budget.");
-                setBudget();
-                return;
-            } else {
-                System.out.println("Invalid input. Please enter 'y' or 'n'.");
-            }
+        if (choice.equals("y")) {
+            attemptBudgetRecovery();
+        } else {
+            System.out.println("Starting a new monthly budget.");
+            setBudget();
         }
+    }
 
+    /**
+     * EFFECTS: Prompts the user until they enter 'y' or 'n', then returns the
+     * input.
+     */
+    private String getYesOrNoInput() {
+        while (true) {
+            String choice = input.next().toLowerCase();
+            if (choice.equals("y") || choice.equals("n")) {
+                return choice;
+            }
+            System.out.println("Invalid input. Please enter 'y' or 'n'.");
+        }
+    }
+
+    /**
+     * MODIFIES: this
+     * EFFECTS: Tries to load the budget from the previous session.
+     * If unsuccessful, prompts the user to start a new budget.
+     */
+    private void attemptBudgetRecovery() {
+        try {
+            loadBudget();
+            System.out.println("Your budget remains is $" + budget.getAmountRemaining());
+            System.out.println("Press 'q' to return to the menu.");
+            waitForReturnToMenu();
+        } catch (IOException e) {
+            System.out.println("No previous budget data found. Starting a new budget.");
+            setBudget();
+        }
+    }
+
+    /**
+     * EFFECTS: Waits for the user to press 'q' before returning to the menu.
+     */
+    private void waitForReturnToMenu() {
+        while (true) {
+            String returnChoice = input.next();
+            if (returnChoice.equals("q")) {
+                return;
+            }
+            System.out.println("Invalid input. Please press 'q' to return.");
+        }
     }
 
     // MODIFIES: this
@@ -370,11 +388,11 @@ public class BudgetManager {
             jsonWriter.write(budget);
             jsonWriter.close();
             System.out.println("Your budget has been saved successfully!");
-        
+
         } catch (FileNotFoundException e) {
             System.out.println("Error: Unable to save budget.");
         }
-        
+
     }
 
     // EFFECTS: prompts the user to save before exiting
@@ -383,7 +401,7 @@ public class BudgetManager {
         String choice = input.next().toLowerCase();
         if (choice.equals("y")) {
             saveBudget();
-            
+
         }
         System.out.println("Goodbye!");
         System.exit(0);

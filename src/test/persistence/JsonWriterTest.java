@@ -16,9 +16,9 @@ import java.util.List;
 /**
  * Modeled after JsonWriterTest in the CPSC 210 JsonSerializationDemo
  */
-public class JsonWriterTest extends JsonTest{
+public class JsonWriterTest extends JsonTest {
 
-     @Test
+    @Test
     void testWriterInvalidFile() {
         try {
             Budget budget = new Budget(2000);
@@ -30,8 +30,8 @@ public class JsonWriterTest extends JsonTest{
         }
     }
 
-    @Test 
-    void testWriterEmptyBudget(){
+    @Test
+    void testWriterEmptyBudget() {
         try {
             Budget bd = new Budget(2000);
             JsonWriter budgWriter = new JsonWriter("./data/testWriterEmptyBudget.json");
@@ -41,7 +41,7 @@ public class JsonWriterTest extends JsonTest{
 
             JsonReader reader = new JsonReader("./data/testWriterEmptyBudget.json");
             bd = reader.read();
-            assertEquals(2000, bd.getBudgetAmount(),0.01);
+            assertEquals(2000, bd.getBudgetAmount(), 0.01);
             assertTrue(bd.getExpenseList().isEmpty());
         } catch (IOException e) {
             fail("Exception should not have been thrown");
@@ -49,7 +49,7 @@ public class JsonWriterTest extends JsonTest{
     }
 
     @Test
-    void testWriterGeneralBudget(){
+    void testWriterGeneralBudget() {
         try {
 
             Budget budget = new Budget(2000);
@@ -62,7 +62,7 @@ public class JsonWriterTest extends JsonTest{
 
             JsonReader reader = new JsonReader("./data/testWriterGeneralBudget.json");
             budget = reader.read();
-            assertEquals(2000, budget.getBudgetAmount(),0.01);
+            assertEquals(2000, budget.getBudgetAmount(), 0.01);
             List<Expense> expenseList = budget.getExpenseList();
             assertEquals(2, expenseList.size());
             checkExpense("Apple", 5.0, ExpenseCategory.FOOD, expenseList.get(0));
@@ -71,6 +71,5 @@ public class JsonWriterTest extends JsonTest{
             fail("Exception should not have been thrown");
         }
     }
-
 
 }

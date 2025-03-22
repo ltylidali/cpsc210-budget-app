@@ -16,7 +16,6 @@ import javax.swing.WindowConstants;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.ImageIcon;
 import java.awt.Image;
 import model.Budget;
 import model.Expense;
@@ -249,31 +248,13 @@ public class BudgetManagerGUI extends JFrame {
         }
 
         // Prompt for expense amount
-        String expenseAmountStr = JOptionPane.showInputDialog(this, "Enter the expense amount:", "New Expense",
-                JOptionPane.PLAIN_MESSAGE);
-        if (expenseAmountStr == null) {
-            return; // User canceled
-        }
-
-        double expenseAmount;
-        try {
-            expenseAmount = Double.parseDouble(expenseAmountStr);
-            if (expenseAmount <= 0) {
-                JOptionPane.showMessageDialog(this, "Please enter a valid positive amount.", "Error",
-                        JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Invalid input. Please enter a number.", "Error",
-                    JOptionPane.ERROR_MESSAGE);
-            return;
+        Double expenseAmount = promptForExpenseAmount();
+        if (expenseAmount == null) {
+            return; // User canceled or entered an invalid amount
         }
 
         // Prompt for category selection
-        String[] categories = { "FOOD", "CLOTHING", "EDUCATION", "HOUSING", "ENTERTAINMENT", "OTHER" };
-        String selectedCategory = (String) JOptionPane.showInputDialog(this, "Select a category:", "Expense Category",
-                JOptionPane.QUESTION_MESSAGE, getStandardIcon(), categories, categories[0]);
-
+        String selectedCategory = promptCategorySelection();
         if (selectedCategory == null) {
             return; // User canceled
         }
@@ -283,6 +264,40 @@ public class BudgetManagerGUI extends JFrame {
 
         // Update budget status label
         budgetStatusLabel.setText("Expense added! Remaining budget: $" + budget.getAmountRemaining());
+    }
+
+    /**
+     * EFFECTS: Prompts the user to enter an expense amount and returns it.
+     * Returns null if the user cancels or enters an invalid amount.
+     */
+    private Double promptForExpenseAmount() {
+        while (true) {
+            String expenseAmountStr = JOptionPane.showInputDialog(this, "Enter the expense amount:", "New Expense",
+                    JOptionPane.PLAIN_MESSAGE);
+            if (expenseAmountStr == null) {
+                return null; // User canceled
+            }
+            try {
+                double expenseAmount = Double.parseDouble(expenseAmountStr);
+                if (expenseAmount > 0) {
+                    return expenseAmount;
+                }
+            } catch (NumberFormatException e) {
+                // Do nothing, loop again to ask for valid input
+            }
+            JOptionPane.showMessageDialog(this, "Invalid input. Please enter a positive number.", "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    /**
+     * EFFECTS: Prompts the user to select a category and returns the selection.
+     * Returns null if the user cancels.
+     */
+    private String promptCategorySelection() {
+        String[] categories = { "FOOD", "CLOTHING", "EDUCATION", "HOUSING", "ENTERTAINMENT", "OTHER" };
+        return (String) JOptionPane.showInputDialog(this, "Select a category:", "Expense Category",
+                JOptionPane.QUESTION_MESSAGE, getStandardIcon(), categories, categories[0]);
     }
 
     /**
@@ -439,7 +454,7 @@ public class BudgetManagerGUI extends JFrame {
      * nothing.
      */
     private void promptSaveBeforeExit() {
-    
+
         int choice = JOptionPane.showConfirmDialog(this,
                 "Would you like to save your budget before exiting?",
                 "Save Before Exit",

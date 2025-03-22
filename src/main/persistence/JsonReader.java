@@ -11,7 +11,6 @@ import org.json.JSONObject;
 
 import model.Budget;
 import model.ExpenseCategory;
-import model.Expense;
 
 /*Represents a reader that reads workroom from JSON data stored in file
  * Modeled after JsonReader in the CPSC 210 JsonSerializationDemo
@@ -27,7 +26,7 @@ public class JsonReader {
 
     // EFFECTS: reads budget from file and returns it;
     // throws IOException if an error occurs reading data from file
-    public Budget read() throws IOException{
+    public Budget read() throws IOException {
         String jsonData = readFile(source);
         if (jsonData.trim().isEmpty()) {
             throw new IOException();
@@ -40,7 +39,7 @@ public class JsonReader {
     private String readFile(String source) throws IOException {
         StringBuilder contentBuilder = new StringBuilder();
 
-        try(Stream<String> stream = Files.lines(Paths.get(source), StandardCharsets.UTF_8)) {
+        try (Stream<String> stream = Files.lines(Paths.get(source), StandardCharsets.UTF_8)) {
             stream.forEach(s -> contentBuilder.append(s));
         }
 
@@ -52,7 +51,7 @@ public class JsonReader {
         Double monthlyBudget = jsonObject.getDouble("budget");
         Budget budget = new Budget(monthlyBudget);
         addExpenseList(budget, jsonObject);
-        
+
         return budget;
     }
 
@@ -60,7 +59,7 @@ public class JsonReader {
     // EFFECTS: parses expenses from JSON object and adds them to budget
     private void addExpenseList(Budget budget, JSONObject jsonObject) {
         JSONArray jsonArray = jsonObject.getJSONArray("expenses");
-        for(Object json:jsonArray){
+        for (Object json : jsonArray) {
             JSONObject nextExpense = (JSONObject) json;
             addExpense(budget, nextExpense);
         }
@@ -72,7 +71,7 @@ public class JsonReader {
         String name = jsonObject.getString("name");
         Double expenseAmount = jsonObject.getDouble("amount");
         ExpenseCategory category = ExpenseCategory.valueOf(jsonObject.getString("category"));
-        
+
         budget.addNewExpense(name, expenseAmount, category);
     }
 
