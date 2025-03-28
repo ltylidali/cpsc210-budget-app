@@ -1,8 +1,15 @@
 {
     "budget": 5000,
-    "expenses": [{
-        "amount": 5,
-        "name": "Aplle",
-        "category": "FOOD"
-    }]
+    "expenses": [
+        {
+            "amount": 5,
+            "name": "Apple",
+            "category": "FOOD"
+        },
+        {
+            "amount": 600,
+            "name": "handbag",
+            "category": "CLOTHING"
+        }
+    ]
 }

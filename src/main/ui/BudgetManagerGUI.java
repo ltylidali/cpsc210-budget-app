@@ -156,11 +156,13 @@ public class BudgetManagerGUI extends JFrame {
                 budget = new Budget(newBudgetAmount);
                 budgetStatusLabel.setText("Your new budget is: $" + budget.getBudgetAmount());
                 menuPanel.setVisible(true);
+                EventLog.getInstance().logEvent(new Event("New budget created: $" + newBudgetAmount));
             } catch (NumberFormatException e) {
                 JOptionPane.showMessageDialog(this, "Invalid input. Please enter a valid number.", "Error",
                         JOptionPane.ERROR_MESSAGE);
             }
         }
+        
     }
 
     /**
