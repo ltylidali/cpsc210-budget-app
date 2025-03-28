@@ -18,6 +18,8 @@ import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import java.awt.Image;
 import model.Budget;
+import model.Event;
+import model.EventLog;
 import model.Expense;
 import model.ExpenseCategory;
 import persistence.JsonReader;
@@ -473,8 +475,10 @@ public class BudgetManagerGUI extends JFrame {
 
         if (choice == JOptionPane.YES_OPTION) {
             saveBudget();
+            printEventLog();
             System.exit(0);
         } else if (choice == JOptionPane.NO_OPTION) {
+            printEventLog();
             System.exit(0);
         }
     }
@@ -534,5 +538,14 @@ public class BudgetManagerGUI extends JFrame {
         ImageIcon originalIcon = new ImageIcon("./data/logo.png");
         Image scaledImage = originalIcon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
         return new ImageIcon(scaledImage);
+    }
+
+    /**
+     * EFFECTS: Prints all logged events to the console using EventLog.
+     */
+    private void printEventLog() {
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event.toString());
+        }
     }
 }

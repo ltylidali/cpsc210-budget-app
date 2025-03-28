@@ -1,25 +1,8 @@
 {
-    "budget": 3000,
-    "expenses": [
-        {
-            "amount": 5,
-            "name": "apple",
-            "category": "FOOD"
-        },
-        {
-            "amount": 27,
-            "name": "tissues",
-            "category": "CLOTHING"
-        },
-        {
-            "amount": 200,
-            "name": "suit coat",
-            "category": "CLOTHING"
-        },
-        {
-            "amount": 1,
-            "name": "skjksv",
-            "category": "FOOD"
-        }
-    ]
+    "budget": 5000,
+    "expenses": [{
+        "amount": 5,
+        "name": "Aplle",
+        "category": "FOOD"
+    }]
 }
