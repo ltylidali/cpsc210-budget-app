@@ -103,6 +103,8 @@ public class Budget implements Writable {
     public void setBudget(double budget) {
         this.monthlyBudget = budget;
         amountRemaining = monthlyBudget - totalAmountSpend;
+        // add eventlog records
+        EventLog.getInstance().logEvent(new Event("Monthly budget set to: $" + budget));
     }
 
     public double getBudgetAmount() {
