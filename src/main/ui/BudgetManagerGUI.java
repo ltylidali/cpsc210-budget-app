@@ -172,34 +172,40 @@ public class BudgetManagerGUI extends JFrame {
         JLabel menuLabel = new JLabel("What would you like to do?");
         menuLabel.setAlignmentX(CENTER_ALIGNMENT);
         menuPanel.add(menuLabel);
-
         menuPanel.add(Box.createVerticalStrut(10));
 
         String[] menuOptions = {
                 "Select an option",
                 "Add a new expense",
                 "Start a new budget",
+                "Remove an expense",
                 "Display expense records",
                 "Save budget"
-
         };
 
+        JPanel selectionPanel = createMenuSelectionPanel(menuOptions);
+        menuPanel.add(selectionPanel);
+
+        return menuPanel;
+    }
+
+    /**
+     * EFFECTS: Creates and returns a panel that contains the menu dropdown and OK
+     * button.
+     */
+    private JPanel createMenuSelectionPanel(String[] menuOptions) {
         menuDropdown = new JComboBox<>(menuOptions);
         menuDropdown.setAlignmentX(CENTER_ALIGNMENT);
 
         JButton okButton = new JButton("OK");
         okButton.setAlignmentX(CENTER_ALIGNMENT);
-
         okButton.addActionListener(e -> handleMenuSelection());
 
         JPanel selectionPanel = new JPanel();
         selectionPanel.add(menuDropdown);
         selectionPanel.add(okButton);
 
-        menuPanel.add(selectionPanel);
-
-        return menuPanel;
-
+        return selectionPanel;
     }
 
     /**
@@ -221,6 +227,9 @@ public class BudgetManagerGUI extends JFrame {
                 break;
             case "Save budget":
                 saveBudget();
+                break;
+            case "Remove an expense":
+                handleRemoveExpense();
                 break;
             default:
                 JOptionPane.showMessageDialog(this, "You selected: " + selectedOption);
@@ -468,6 +477,54 @@ public class BudgetManagerGUI extends JFrame {
         } else if (choice == JOptionPane.NO_OPTION) {
             System.exit(0);
         }
+    }
+
+    /**
+     * MODIFIES: budget
+     * EFFECTS: Prompts the user to select an expense from the list and removes it
+     * from the budget.
+     * Updates remaining budget and UI. Does nothing if no expense exists or user
+     * cancels.
+     */
+    private void handleRemoveExpense() {
+        List<Expense> expenses = budget.getExpenseList();
+
+        if (expenses.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No expenses to remove.");
+            return;
+        }
+
+        String[] options = buildExpenseOptions(expenses);
+
+        String selected = (String) JOptionPane.showInputDialog(
+                this,
+                "Select an expense to remove:",
+                "Remove Expense",
+                JOptionPane.PLAIN_MESSAGE,
+                getStandardIcon(),
+                options,
+                options[0]);
+
+        if (selected != null) {
+            int selectedIndex = Integer.parseInt(selected.split("\\.")[0]) - 1;
+            budget.removeExpense(selectedIndex);
+            JOptionPane.showMessageDialog(this, "Expense removed. Remaining budget: $" + budget.getAmountRemaining());
+            budgetStatusLabel.setText("Remaining budget: $" + budget.getAmountRemaining());
+        }
+    }
+
+    /**
+     * EFFECTS: Builds and returns an array of formatted strings for each expense in
+     * the list.
+     */
+    private String[] buildExpenseOptions(List<Expense> expenses) {
+        String[] options = new String[expenses.size()];
+        for (int i = 0; i < expenses.size(); i++) {
+            Expense e = expenses.get(i);
+            options[i] = (i + 1) + ". " + e.getExpenseName() + " - $" + e.getExpenseAmount()
+                    + " (" + e.getExpenseCategory() + ")";
+        }
+        return options;
     }
 
     /**
