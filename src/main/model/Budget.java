@@ -1,5 +1,8 @@
 package model;
 
+import model.Event;
+import model.EventLog;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -45,7 +48,9 @@ public class Budget implements Writable {
         amountRemaining = monthlyBudget - totalAmountSpend;
         expenseList.add(expense);
 
-        // need to throw error
+        // add eventlog records
+        EventLog.getInstance().logEvent(new Event("Expense added: "
+                + name + ", $" + amount + ", " + category));
     }
 
     /*
@@ -55,11 +60,14 @@ public class Budget implements Writable {
      * Updates total amount and amount remaining.
      */
     public void removeExpense(int index) {
+        Expense removed = expenseList.get(index);
         double amount = expenseList.get(index).getExpenseAmount();
         expenseList.remove(index);
         totalAmountSpend -= amount;
         amountRemaining = monthlyBudget - totalAmountSpend;
-
+        // add eventlog records
+        EventLog.getInstance().logEvent(new Event("Expense removed: "
+                + removed.getExpenseName() + ", $" + amount + ", " + removed.getExpenseCategory()));
     }
 
     /*
