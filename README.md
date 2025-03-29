@@ -46,3 +46,8 @@ This project is a **budget management application** designed to help users track
 
 - **Exit & Save Prompt:**  
   When closing the application, you’ll be asked if you want to save your budget before exiting.
+
+## Phase 4: Task 3
+While the current design is functional and follows object-oriented principles, there are some improvements that could be made with more time. One potential refactoring would be to abstract common behaviors of BudgetManager and BudgetManagerGUI into a shared parent class or interface. Currently, they share similar logic (e.g., managing budget input, saving/loading data), but the duplication makes future maintenance harder.
+
+The other one is that now one class has multiple responsibilities. For example, both BudgetManager and BudgetManagerGUI are handling user interaction and core logic at the same time. It might be better to separate the UI part from the logic, and put all the budget-related operations into a controller or a separate service class. That way, the code could be cleaner and more modular, and if I want to change the UI or add more features later (like exporting charts), it would be easier to do.
