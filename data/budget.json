@@ -2,14 +2,14 @@
     "budget": 5000,
     "expenses": [
         {
-            "amount": 5,
-            "name": "Apple",
-            "category": "FOOD"
+            "amount": 200,
+            "name": "suit",
+            "category": "CLOTHING"
         },
         {
-            "amount": 600,
-            "name": "handbag",
-            "category": "CLOTHING"
+            "amount": 1500,
+            "name": "Rent",
+            "category": "HOUSING"
         }
     ]
 }

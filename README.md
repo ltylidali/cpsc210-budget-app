@@ -47,6 +47,18 @@ This project is a **budget management application** designed to help users track
 - **Exit & Save Prompt:**  
   When closing the application, you’ll be asked if you want to save your budget before exiting.
 
+## Phase 4: Task 2
+Fri Mar 28 17:25:27 PDT 2025
+New budget created: $5000.0
+Fri Mar 28 17:25:40 PDT 2025
+Expense added: Apple, $5.0, FOOD
+Fri Mar 28 17:25:54 PDT 2025
+Expense added: suit, $200.0, CLOTHING
+Fri Mar 28 17:26:05 PDT 2025
+Expense added: Rent, $1500.0, HOUSING
+Fri Mar 28 17:26:10 PDT 2025
+Expense removed: Apple, $5.0, FOOD
+
 ## Phase 4: Task 3
 While the current design is functional and follows object-oriented principles, there are some improvements that could be made with more time. One potential refactoring would be to abstract common behaviors of BudgetManager and BudgetManagerGUI into a shared parent class or interface. Currently, they share similar logic (e.g., managing budget input, saving/loading data), but the duplication makes future maintenance harder.
 
